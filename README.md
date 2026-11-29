@@ -181,6 +181,25 @@ python -m venv .venv && . .venv/bin/activate && python scripts/bootstrap.py
 - 끝나면 `python scripts/preflight.py` 결과를 core(Python/Scrapling/Playwright)와 agent-browser 를 구분해 PASS/WARN/FAIL 로 요약합니다. 막힌 단계와 *다음에 실행할 정확한 명령* 도 함께 적습니다.
 - **agent-browser 가 실패하면 "전체 설치 미완료" 로 보고합니다.** core 만 통과한 것은 완료가 아닙니다.
 
+### 클라우드 세션(claude.ai/code)에서 쓰기
+
+클라우드 세션에서는 따로 설치할 게 없습니다. 세션이 열리면 `.claude/settings.json` 의 SessionStart 훅이 [`scripts/cloud_setup.sh`](scripts/cloud_setup.sh) 를 돌려 Python 패키지, Chromium, agent-browser 를 깝니다. 로컬에서는 이 스크립트가 아무 일도 하지 않습니다(`CLAUDE_CODE_REMOTE=true` 일 때만 동작).
+
+**한 번만 해 두면 되는 설정** — claude.ai/code 의 환경(environment) 설정에서:
+
+1. **GitHub 연결**: 이 저장소(또는 내 fork)에 접근할 수 있는 계정으로 연결합니다.
+2. **네트워크 접근**: 기본값 Limited 는 패키지 저장소와 GitHub 만 열려 있어 **수집 대상 사이트에 접속이 안 됩니다.** Allowed domains 에 대상 도메인을 한 줄씩 넣거나(`*.example.com` 형식 가능) Full 로 바꿉니다. 브라우저 단(DynamicFetcher·StealthyFetcher)까지 쓰려면 Chromium 을 받을 `playwright.azureedge.net`, `cdn.playwright.dev`, `playwright.download.prss.microsoft.com` 도 함께 넣습니다.
+3. **환경 변수에 비밀값을 넣지 않습니다.** 그 환경을 쓰는 사람 모두가 읽을 수 있습니다.
+
+데스크톱 앱에서는 세션 메뉴의 **Continue in cloud**, 터미널에서는 `claude --cloud "작업"` 으로 넘깁니다. 클라우드는 로컬 작업 트리가 아니라 **GitHub 에 push 된 브랜치**를 받아 가므로 먼저 push 하세요.
+
+**클라우드에서 안 되는 것** — 정찰과 `profile.json` 갱신까지만 하고 대량 수집은 로컬에서 합니다.
+
+- 요청이 데이터센터 IP 에서 나가서 안티봇이 있는 사이트는 대부분 막힙니다.
+- 로컬 Chrome 에 붙을 수 없어 Chrome CDP(사다리 6단)와 수동 로그인이 안 됩니다.
+- `cookies.json` 과 `output/` 은 gitignore 대상이라 클라우드로 가지 않고, 결과 엑셀도 자동으로 돌아오지 않습니다.
+- agent-browser 는 VM 에 미리 깔린 Chrome 으로 띄웁니다: `agent-browser --executable-path "$CHROME_PATH" open <URL>`
+
 ### 핵심 도구 요약
 
 | 도구                                  | 역할                                                                                                            | 설치                                                                 |
