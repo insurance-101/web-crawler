@@ -11,6 +11,7 @@
 | **Codex CLI·IDE·데스크톱** | 이 저장소 루트에서 시작 | 전체 파이프라인 |
 | **ChatGPT Work 로컬** | ChatGPT 데스크톱 앱에서 이 저장소를 주 폴더로 열고 **Work locally** 선택 | 전체 파이프라인(로컬 셸·브라우저 권한 필요) |
 | **Claude Code / Claude Cowork** | 기존 `.claude/skills` 정본 사용 | 호스트 권한 범위 |
+| **Claude Code 클라우드 (claude.ai/code)** | 세션을 열면 `scripts/cloud_setup.sh` 가 자동 설치 — [클라우드 세션에서 쓰기](#클라우드-세션claudeaicode에서-쓰기) | 정찰·`profile.json` 갱신까지. 대량 수집은 로컬 |
 | **ChatGPT Work 클라우드** | OpenAI 호스티드 환경 | 로컬 `.venv`·브라우저·CDP를 상속하지 않으므로 이 프로젝트의 전 파이프라인에는 부적합 |
 
 Codex 공식 저장소 스킬이자 ChatGPT Work 로컬의 공유 진입점은 `.agents/skills/web-crawler`입니다. `.claude/skills`가 정본이고, `.agents/skills`와 기존 호환용 `.codex/skills`는 `scripts/sync_codex_mirror.py`가 함께 생성합니다. Codex는 `.agents/skills`를 자동 발견하며, Work 로컬은 루트 `AGENTS.md`를 통해 같은 경로를 사용합니다. 자세한 발견 규칙은 [OpenAI의 AGENTS.md 안내](https://learn.chatgpt.com/docs/agent-configuration/agents-md), [스킬 작성 안내](https://learn.chatgpt.com/docs/build-skills), [ChatGPT Work 로컬 보안 안내](https://learn.chatgpt.com/docs/enterprise/chatgpt-work-local-security)를 참고하세요.

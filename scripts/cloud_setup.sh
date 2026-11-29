@@ -13,7 +13,7 @@
 # 이 스크립트는 언제나 exit 0 으로 끝난다. 실패한 단계는 [WARN] 으로 알리고
 # 다음에 실행할 명령을 남긴다 — 설치 하나가 막혔다고 세션 시작이 막히면 안 된다.
 #
-# ⚠ 클라우드에서 되는 일은 정찰과 profile.json 갱신까지다(CLAUDE.md "원격 전용 환경").
+# ⚠ 클라우드에서 되는 일은 정찰과 profile.json 갱신까지다(.claude/skills/web-crawler/references/crawl-operations.md "원격 전용 환경").
 #   데이터센터 IP · 로컬 Chrome CDP 불가 · cookies.json 미포함 → 대량 수집은 로컬에서.
 
 set -u
@@ -94,5 +94,5 @@ if [ "$WARNS" -eq 0 ]; then
 else
   say "경고 ${WARNS}건 — 위 [WARN] 줄의 명령으로 해결한 뒤 '$PY scripts/preflight.py' 로 검증"
 fi
-say "클라우드는 정찰·profile.json 갱신까지. 대량 수집은 로컬에서 (CLAUDE.md '원격 전용 환경')."
+say "클라우드는 정찰·profile.json 갱신까지. 대량 수집은 로컬에서 (.claude/skills/web-crawler/references/crawl-operations.md)."
 exit 0
